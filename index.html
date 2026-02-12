@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="description" content="Offline field observation app with GPS and photos">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FieldSnap">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231e3a5f'/><circle cx='50' cy='42' r='18' fill='none' stroke='white' stroke-width='6'/><circle cx='50' cy='42' r='6' fill='white'/><path d='M50 68 L50 80 M40 75 L50 80 L60 75' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <title>FieldSnap</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>FieldSnap</h1>
+      <div class="gps-status" id="gpsStatus">
+        <span class="gps-dot"></span>
+        <span class="gps-text">GPS Ready</span>
+      </div>
+    </header>
+
+    <!-- Actions -->
+    <div class="actions">
+      <label class="btn btn-primary btn-large" id="captureBtn">
+        <span class="btn-icon">+</span>
+        New Observation
+        <input type="file" accept="image/*" capture="environment" id="photoInput" hidden>
+      </label>
+    </div>
+
+    <!-- Export Actions -->
+    <div class="export-actions" id="exportActions">
+      <button class="btn btn-secondary" id="exportCsvBtn">Export CSV</button>
+      <button class="btn btn-secondary" id="exportZipBtn">Export Photos ZIP</button>
+    </div>
+
+    <!-- Observations List -->
+    <main class="main">
+      <div class="section-header" id="sectionHeader">
+        <h2>Observations</h2>
+        <span class="count" id="obsCount">0</span>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <svg width="48" height="48" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+            <circle cx="50" cy="40" r="20"/>
+            <circle cx="50" cy="40" r="8"/>
+            <path d="M50 70 L50 85 M38 78 L50 85 L62 78" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>No observations yet</p>
+        <p class="hint">Tap "New Observation" to capture your first photo with GPS.</p>
+      </div>
+
+      <div class="observation-list" id="observationList"></div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner"></div>
+      <p id="loadingText">Getting GPS location...</p>
+    </div>
+
+    <!-- Species Input Modal -->
+    <div class="modal-overlay" id="speciesModal">
+      <div class="modal">
+        <h3>Enter Species</h3>
+        <form id="speciesForm">
+          <div class="form-group">
+            <label for="speciesInput">Species (required)</label>
+            <input type="text" id="speciesInput" placeholder="e.g., Quercus alba" required autocomplete="off">
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancelSpeciesBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal">
+        <h3>Delete Observation?</h3>
+        <p>This will permanently remove this observation and its photo.</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+          <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Preview -->
+    <div class="modal-overlay" id="previewModal">
+      <div class="modal modal-preview">
+        <button class="close-btn" id="closePreviewBtn">&times;</button>
+        <img id="previewImage" src="" alt="Observation photo">
+        <div class="preview-info" id="previewInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
